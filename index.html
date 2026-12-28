@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-tone="ivy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivy for Mac: sort the mess, undo it if you like</title>
+<meta name="description" content="Ivy shows what fills your Mac, clears what grows back by itself, and sorts loose files into folders. Every move can be undone until you empty the Trash.">
+<meta property="og:title" content="Ivy for Mac">
+<meta property="og:description" content="Sort the mess. Undo it if you like.">
+<meta property="og:image" content="https://binaryofbaaj.github.io/ivy-landing/img/app-ivy-light.webp">
+<meta name="theme-color" content="#0b5139">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ivy.css?v=a59a945e">
+<script defer src="ivy.js?v=da7eddd4"></script>
+</head>
+<body>
+<a class="skip" href="#disk">Skip to the details</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="leaf" viewBox="-100 -100 200 215"><path d="M0 44Q4 80 14 106" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><path fill="currentColor" d="M0-98C-13-80-30-60-33-36-52-42-76-42-96-33-90-12-78 6-60 16-70 32-72 52-66 70-40 74-16 70 0 52Z"/><path fill="currentColor" opacity=".68" d="M0-98C13-80 30-60 33-36 52-42 76-42 96-33 90-12 78 6 60 16 70 32 72 52 66 70 40 74 16 70 0 52Z"/><path fill="none" stroke="var(--deep)" stroke-width="7" stroke-linecap="round" d="M0-52V46L-56-8M0 46 56-8M0 46-40 60M0 46 40 60"/></symbol></svg>
+
+<div class="hero" id="top">
+ <canvas class="wall" id="wall" aria-hidden="true"></canvas>
+ <header class="top">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#leaf"/></svg>Ivy</a>
+  <nav aria-label="Main"><a href="#disk">Space</a><a href="#files">Files</a><a href="#safety">Safety</a><a href="#price">Price</a><a href="#testers">Become a tester</a></nav>
+ </header>
+ <div class="pitch">
+  <h1>Sort the mess. Undo it if you like.</h1>
+  <p>Ivy is a Mac app that shows what fills your disk, clears what grows back by itself, and puts loose files into folders.</p>
+  <div class="actions"><a class="btn light" href="#price">Coming soon</a><button class="btn line" id="sort" type="button">Sort these files</button></div>  <p class="status" id="status" role="status">27 loose files. Drag them around, or let Ivy do it.</p>
+  <div class="by" id="by" role="group" aria-label="Group files by" hidden><span>Group by</span><button type="button" data-by="topic" aria-pressed="true">Topic</button><button type="button" data-by="kind" aria-pressed="false">Kind</button><button type="button" data-by="month" aria-pressed="false">Month</button></div>
+ </div>
+ <div class="desk" id="desk" aria-hidden="true"></div>
+</div>
+
+<main>
+<section class="disk" id="disk">
+ <div class="core" id="core">
+  <div class="scale" aria-hidden="true"><i style="--at:200">200</i><i style="--at:150">150</i><i style="--at:100">100</i><i style="--at:50">50</i><i style="--at:0">0 GB</i></div>
+  <div class="column" id="column">
+   <div class="free" style="--gb:5"><b id="free">5 GB free</b></div>
+   <button type="button" class="layer safe" style="--gb:11" data-k="caches"><span>App caches</span><span>11 GB</span></button>
+   <button type="button" class="layer safe" style="--gb:10" data-k="downloads"><span>Developer downloads</span><span>10 GB</span></button>
+   <button type="button" class="layer safe" style="--gb:9" data-k="projects"><span>Old project files</span><span>9 GB</span></button>
+   <button type="button" class="layer ask" style="--gb:12" data-k="ask"><span>Only you can say</span><span>12 GB</span></button>
+   <button type="button" class="layer r1" style="--gb:22" data-k="tools"><span>Developer tools</span><span>22 GB</span></button>
+   <button type="button" class="layer r2" style="--gb:34" data-k="apps"><span>Apps</span><span>34 GB</span></button>
+   <button type="button" class="layer r3" style="--gb:142" data-k="system"><span>macOS and your files</span><span>142 GB</span></button>
+  </div>
+ </div>
+ <div class="diskIntro">
+  <h2>Your disk, drawn to scale</h2>
+  <p class="lead">Grey stays. Green comes back by itself, so it can go. Amber is yours to decide. Press a layer to see what it is.</p>
+ </div>
+ <div class="diskText">
+  <div class="what" id="what" aria-live="polite"></div>
+  <div class="actions"><button type="button" class="btn" id="clear">Move 30 GB to the Trash</button><button type="button" class="btn line" id="empty" hidden>Empty the Trash</button></div>
+  <div class="binRow"><svg class="bin" id="bin" viewBox="0 0 64 76" aria-hidden="true"><g class="fill"><rect x="17" y="58" width="30" height="8" rx="2"/><rect x="16" y="47" width="32" height="8" rx="2"/><rect x="15" y="36" width="34" height="8" rx="2"/></g><path class="can" d="M9 22h46l-5 46a5 5 0 0 1-5 4H19a5 5 0 0 1-5-4Z"/><g class="lid"><path d="M4 16h56M24 15V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7"/></g></svg><p class="soft" id="diskNote">This is an example disk of 245 GB. Ivy draws yours.</p></div>
+ </div>
+</section>
+
+<section class="files" id="files">
+ <div class="filesText">
+  <h2>It reads the names, so you don’t have to</h2>
+  <div><p class="lead">Pick a folder. Ivy groups files that belong together, shows you every group, and moves nothing until you agree. Afterwards you get a list of where each file went.</p></div>
+ </div>
+ <div class="reads" id="reads">
+  <div class="tabs" aria-hidden="true"><span>Invoice</span><span>Goa</span><span>Physics</span></div>
+  <div class="chips" id="chips"><span class="chip" data-g="0" style="--t:-5deg"><b>invoice</b>-07.pdf</span><span class="chip" data-g="1" style="--t:3deg"><b>goa</b>-beach.jpg</span><span class="chip" data-g="2" style="--t:-2deg">Lab <b>Physics</b>.pdf</span><span class="chip" data-g="1" style="--t:4deg">sunset <b>goa</b>.jpg</span><span class="chip" data-g="2" style="--t:-4deg"><b>physics</b>_4.pdf</span><span class="chip" data-g="0" style="--t:2deg">My <b>Invoice</b>.pdf</span><span class="chip" data-g="2" style="--t:3deg"><b>physics</b> notes.txt</span><span class="chip" data-g="0" style="--t:-3deg"><b>INVOICE</b> (2).pdf</span><span class="chip" data-g="1" style="--t:5deg"><b>Goa</b>_12.jpg</span></div>
+  <button type="button" class="btn line" id="mix">Mix them up</button>
+ </div>
+ <figure>
+  <div class="tilt" id="tilt"><img id="shot" src="img/app-ivy-light.webp" width="2080" height="1416" alt="Ivy after sorting a Downloads folder. It lists the five new folders, how many files each holds, and a button to undo everything."></div>
+  <figcaption>
+   <div class="tones" id="tones" role="group" aria-label="Colour theme"><button type="button" data-tone="ivy" aria-pressed="true">Ivy</button><button type="button" data-tone="ocean" aria-pressed="false">Ocean</button><button type="button" data-tone="plum" aria-pressed="false">Plum</button><button type="button" data-tone="clay" aria-pressed="false">Clay</button><button type="button" data-tone="graphite" aria-pressed="false">Graphite</button></div>
+   <button type="button" class="mode" id="mode" aria-pressed="false">Show it in dark</button>
+  </figcaption>
+ </figure>
+</section>
+
+<section class="safety" id="safety">
+ <div class="inner">
+  <div class="ask4">
+   <h2>Four questions before anything moves</h2>
+   <p class="lead">Ivy asks them when it makes the list, and again just before each move. One wrong answer and the item stays where it is.</p>
+   <div class="cases" id="cases" role="group" aria-label="Try an example">
+    <button type="button" data-case="npm" aria-pressed="true">Old npm downloads</button>
+    <button type="button" data-case="open" aria-pressed="false">The cache of an app that is open</button>
+    <button type="button" data-case="work" aria-pressed="false">A project you edited last week</button>
+    <button type="button" data-case="docs" aria-pressed="false">Your Documents folder</button>
+   </div>
+   <p class="verdict" id="verdict" role="status"></p>
+  </div>
+  <div class="vine" id="vine">
+   <svg viewBox="0 0 170 560" aria-hidden="true"><path class="ghost" d="M85 560C85 520 60 505 62 462S112 392 108 340 58 262 62 208 112 132 106 84 92 30 86 6" pathLength="100"/><path class="stem" id="stem" d="M85 560C85 520 60 505 62 462S112 392 108 340 58 262 62 208 112 132 106 84 92 30 86 6" pathLength="100"/>
+    <g class="leaf" transform="translate(62 470) rotate(-68)"><use href="#leaf" x="-42" y="-88" width="84" height="90"/></g>
+    <g class="leaf" transform="translate(108 340) rotate(62)"><use href="#leaf" x="-42" y="-88" width="84" height="90"/></g>
+    <g class="leaf" transform="translate(62 210) rotate(-62)"><use href="#leaf" x="-42" y="-88" width="84" height="90"/></g>
+    <g class="leaf" transform="translate(107 86) rotate(58)"><use href="#leaf" x="-42" y="-88" width="84" height="90"/></g></svg>
+   <ol reversed>
+    <li data-n="4"><b>Is anything using it?</b><span></span></li>
+    <li data-n="3"><b>Does it come back by itself?</b><span></span></li>
+    <li data-n="2"><b>Is it outside your protected places?</b><span></span></li>
+    <li data-n="1"><b>Is it still the folder you saw?</b><span></span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="more">
+ <h2>Also in Ivy</h2>
+ <dl>
+  <div><div class="scene twins" aria-hidden="true"><i></i><i></i></div><dt>Exact copies</dt><dd>Finds files with the same contents, byte for byte, even when their names differ. One always stays.</dd></div>
+  <div><div class="scene bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><dt>Memory</dt><dd>Shows which apps hold your memory and which development servers you left running. It never quits anything for you.</dd></div>
+  <div><div class="scene back" aria-hidden="true"><b></b><i></i></div><dt>History</dt><dd>Every move is written down with its date and size, next to a button that puts it back.</dd></div>
+  <div><div class="scene home" aria-hidden="true"><b></b><i></i><i></i><i></i></div><dt>Private by design</dt><dd>No account and no analytics. Your file names never leave your Mac. Ivy goes online only to check a licence key.</dd></div>
+ </dl>
+</section>
+
+<section class="testers" id="testers">
+ <div class="invite">
+  <h2>Try Ivy before everyone else</h2>
+  <p class="lead">Ivy is coming soon, and we’re looking for people to test it on their own Macs. Pick your answers and the letter writes itself.</p>
+  <p class="q" id="q1">My Mac has</p>
+  <div class="picks" id="mac" role="group" aria-labelledby="q1"><button type="button" data-say="My Mac has an Apple chip." aria-pressed="true">An Apple chip</button><button type="button" data-say="My Mac has an Intel chip." aria-pressed="false">An Intel chip</button><button type="button" data-say="I’m not sure which chip my Mac has." aria-pressed="false">Not sure</button></div>
+  <p class="q" id="q2">I’d use Ivy to</p>
+  <div class="picks" id="need" role="group" aria-labelledby="q2"><button type="button" data-say="I’d use Ivy to free up space." aria-pressed="true">Free up space</button><button type="button" data-say="I’d use Ivy to sort my files." aria-pressed="false">Sort my files</button><button type="button" data-say="I’d use Ivy to see what fills my memory." aria-pressed="false">Check memory</button></div>
+  <div class="actions"><a class="btn" id="write" href="mailto:baaj5@proton.me?subject=I%E2%80%99d%20like%20to%20test%20Ivy">Write the email</a><button type="button" class="btn line" id="copy">Copy the address</button></div>
+  <p class="soft" id="sentNote" role="status">Opens in your mail app. Nothing is sent until you press Send there.</p>
+ </div>
+ <div class="post" id="post">
+  <div class="envelope">
+   <div class="envBack"></div>
+   <div class="flap"><svg aria-hidden="true"><use href="#leaf"/></svg></div>
+   <div class="slot"><div class="letter">
+    <p class="row"><span>To</span><a href="mailto:baaj5@proton.me" id="address">baaj5@proton.me</a></p>
+    <p class="row"><span>Subject</span><b>I’d like to test Ivy</b></p>
+    <div class="words"><p>Hi,</p><p>I’d like to be a tester for Ivy.</p><p id="macLine">My Mac has an Apple chip.</p><p id="needLine">I’d use Ivy to free up space.</p></div>
+   </div></div>
+   <div class="front"><p>For Ivy testers<b>baaj5@proton.me</b></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="price" id="price">
+ <div class="buy">
+  <h2>$19, once</h2>
+  <p class="lead">That’s the plan for launch day. One payment covers two of your Macs, with no subscription.</p>
+  <div class="actions"><span class="btn wait">Coming soon</span><a class="btn line" href="#testers">Become a tester</a></div>
+  <p class="soft">Needs macOS 14 or later, on Apple or Intel. Tax may be added at checkout.</p>
+  <p class="enquiry">Questions? Write to <a href="mailto:baaj5@proton.me">baaj5@proton.me</a></p>
+  <div class="macs scene" aria-hidden="true"><div class="mac"><div class="lidTop"></div><div class="base"></div></div><div class="hop"><svg><use href="#leaf"/></svg></div><div class="mac two"><div class="lidTop"></div><div class="base"></div></div></div>
+ </div>
+ <div class="faq">
+  <details name="faq" open><summary>When can I get Ivy?</summary><p>It’s coming soon. Testers get it first, so <a href="#testers">write to us</a> if you’d like to try it early.</p></details>
+  <details name="faq"><summary>What do testers need?</summary><p>A Mac with macOS 14 or later, and a little time to tell us what felt wrong. Test versions aren’t checked by Apple yet, so your Mac will warn you the first time you open Ivy. We’ll explain how that works before you install anything.</p></details>
+  <details name="faq"><summary>Can Ivy delete my photos or documents?</summary><p>Ivy has no way to delete anything for good. It only moves things to the Trash, after you have seen the list and agreed. Emptying the Trash is up to you, and after that nothing can be put back.</p></details>
+  <details name="faq"><summary>When do I get the space back?</summary><p>When you empty the Trash. Until then the files are still on your disk, which is why you can put them back.</p></details>
+  <details name="faq"><summary>Why does it ask for Full Disk Access?</summary><p>It is optional. macOS hides places like Mail, Desktop and device backups from every app. Without access Ivy skips them and tells you what it could not see.</p></details>
+  <details name="faq"><summary>What happens after I pay?</summary><p>You come back here and the download starts. You also get a licence key by email. Paste it into Ivy once to unlock it.</p></details>
+  <details name="faq"><summary>What if I don’t like it?</summary><p>Ask within 14 days of buying and you get a full refund. There is no subscription to cancel.</p></details>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <svg aria-hidden="true"><use href="#leaf"/></svg>
+ <div><p>Ivy for Mac</p><nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><a href="mailto:baaj5@proton.me">baaj5@proton.me</a></nav></div>
+ <div class="filed" aria-hidden="true"><p>That’s the last one filed.</p><div class="folder" id="folder"><div class="fBack"></div><div class="sheetIn"></div><div class="fFront"><svg><use href="#leaf"/></svg></div></div></div>
+</footer>
+</body>
+</html>
